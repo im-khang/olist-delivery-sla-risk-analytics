@@ -1,14 +1,22 @@
 # Olist Delivery SLA Risk Analytics
 
-Ecommerce operations case that analyzes delivery promise risk, late delivery bands, review impact, and seller/category/region investigation queues.
+Which sellers, categories, regions, and order patterns create the highest delivery SLA risk, and what should operations teams investigate first?
 
 ## Business question
 
-See `references/original-case-study.md` for detailed case framing, caveats, and reviewer guide.
+Which sellers, categories, regions, and order patterns create the highest delivery SLA risk, and what should operations teams investigate first?
+
+## Reviewer guide
+
+1. `sql/01_delivery_sla_metrics.sql` — delivery KPI logic.
+2. `sql/02_seller_category_region_risk.sql` — risk segmentation.
+3. `sql/03_inventory_proxy_metrics.sql` — proxy inventory-risk logic with limitations.
+4. `notebooks/01_olist_delivery_risk_foundation.py` — runnable pandas foundation script.
+5. `reports/` — assumptions, KPI tree, summaries, stakeholder map.
 
 ## Data source
 
-Olist Brazilian E-Commerce public dataset (raw CSVs local-only). Raw data is not committed. Place downloaded files under `data/raw/`.
+Olist Brazilian E-Commerce public dataset. Raw CSVs are local-only and ignored by git.
 
 ## Repository structure
 
@@ -18,17 +26,16 @@ LICENSE
 .gitignore
 requirements.txt
 data/
-  raw/          # local-only source files
+  raw/          # source/sample input files or local-only raw data
   interim/      # local-only transformed working files
   processed/    # local-only generated datasets
-notebooks/      # ordered analysis scripts/notebooks
-src/            # reusable Python modules if analysis grows
-dashboard/      # dashboard export/build code
-docs/           # GitHub Pages static dashboard
+notebooks/      # ordered analysis notebooks/scripts
+src/            # reusable project code
+dashboard/      # BI/dashboard files or dashboard export code
+docs/           # documentation and evaluation notes
 reports/        # human-readable findings and figures
-references/     # source notes, data dictionaries, original case notes
-tests/          # validation tests when available
-sql/            # SQL analysis when available
+references/     # source notes, papers, dictionaries, original materials
+scripts/        # verification or utility scripts
 ```
 
 ## Setup
@@ -42,17 +49,23 @@ python -m pip install -r requirements.txt
 
 ## Run / verify
 
-1. `python notebooks/01_olist_delivery_risk_foundation.py`
-2. `python -m http.server -d docs 8000`
+```bash
+python3 scripts/verify.py
+```
 
 ## Public outputs
 
-- Static dashboard: `docs/index.html`
+- Dashboard or public artifact: `SQL analysis, pandas foundation script, static dashboard JSON, and caveat-controlled operations recommendations.`
 - Findings and evidence notes: `reports/`
-- Original case documentation: `references/original-case-study.md`
+- Evaluation notes: `docs/`
+- Supporting references: `references/`
+
+## Claim boundary
+
+Olist data does not include stock-on-hand, purchase orders, warehouse availability, or carrier accountability proof. Inventory risk is proxy analysis only.
 
 ## Data and security policy
 
-- Raw datasets, generated local data, credentials, environment files, database files, and archives are ignored by `.gitignore`.
-- Repo keeps code, SQL, aggregate dashboard JSON, documentation, and reproducible analysis notes.
-- Claims stay bounded by public dataset fields and documented assumptions.
+- Credentials, environment files, local raw data, generated working data, databases, archives, and scratch outputs are ignored by `.gitignore`.
+- Public repo keeps only shareable code, sample-safe artifacts, documentation, dashboard files, and evidence summaries.
+- Claims stay bounded by available data and documented assumptions.
